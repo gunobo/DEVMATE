@@ -1,3 +1,32 @@
 from pydantic import BaseModel
+from typing import Literal
 
-# TODO: 요청/응답 스키마 정의
+
+class ReviewIssue(BaseModel):
+    level: Literal["danger", "warning", "suggest"]
+    title: str
+    description: str
+
+
+class FileInfo(BaseModel):
+    path: str
+    name: str
+    issues: int
+    severity: Literal["danger", "warning", "suggest", "none"]
+
+
+class ReviewFileResponse(BaseModel):
+    issues: list[ReviewIssue]
+
+
+class UploadResponse(BaseModel):
+    files: list[FileInfo]
+
+
+class ChatRequest(BaseModel):
+    question: str
+    file: str | None = None
+
+
+class ChatResponse(BaseModel):
+    answer: str

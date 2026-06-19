@@ -1,8 +1,11 @@
-from dotenv import load_dotenv
-load_dotenv()
-
+from starlette.middleware.sessions import SessionMiddleware
 from fastapi import FastAPI
+from router import router
+import os
+from database import Base, engine
 
 app = FastAPI()
+app.add_middleware(SessionMiddleware, secret_key=os.getenv("SECRET_KEY"))
+app.include_router(router)
 
-# TODO: 라우터 등록
+Base.metadata.create_all(bind=engine)

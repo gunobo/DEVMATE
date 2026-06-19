@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEVMATE — 코드 리뷰</title>
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">▸ DEVMATE</div>
+  <nav class="sidebar-nav">
+    <a href="code-review.html" class="nav-item active">📋 코드 리뷰</a>
+    <a href="commit-message.html" class="nav-item">✉️ 커밋 메시지 생성</a>
+    <a href="#" class="nav-item">🗂 분석 기록 생성</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <button class="btn-sidebar">로그인</button>
+    <button class="btn-sidebar">설정</button>
+  </div>
+</aside>
+
+<div class="main">
+
+  <div class="page-header">
+    <span class="page-title">코드 리뷰</span>
+    <div class="file-tabs" id="fileTabs"></div>
+  </div>
+
+  <div class="content">
+
+    <!-- 왼쪽: 업로드 + 파일 트리 -->
+    <div class="panel-left">
+      <div class="upload-zone" id="uploadZone">
+        <div class="upload-icon">📄</div>
+        <div class="upload-text">ZIP파일 업로드<br><span class="upload-sub">클릭하거나 드래그해서 올리세요</span></div>
+      </div>
+      <input type="file" id="fileInput" accept=".zip" hidden>
+      <div class="file-tree" id="fileTree"></div>
+    </div>
+
+    <!-- 오른쪽: 리뷰 결과 -->
+    <div class="panel-right">
+      <div class="summary-bar">
+        <div class="summary-badge danger">
+          <span class="badge-count" id="dangerCount">0</span>
+          <span class="badge-label">심각</span>
+        </div>
+        <div class="summary-badge warning">
+          <span class="badge-count" id="warningCount">0</span>
+          <span class="badge-label">경고</span>
+        </div>
+        <div class="summary-badge suggest">
+          <span class="badge-count" id="suggestCount">0</span>
+          <span class="badge-label">제안</span>
+        </div>
+      </div>
+      <div class="review-list" id="reviewList">
+        <div style="flex:1; display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:0.85rem;">
+          ZIP 파일을 업로드하면 리뷰가 시작됩니다.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-bar">
+    <button class="btn-primary" id="reviewAllBtn">▶ 전체 리뷰</button>
+    <input type="text" class="chat-input" placeholder="이 파일에 대해서 질문" id="chatInput">
+  </div>
+
+</div>
+
+<script src="../js/code-review.js"></script>
+</body>
+</html>

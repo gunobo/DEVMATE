@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEVMATE — 커밋 메시지 생성</title>
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">▸ DEVMATE</div>
+  <nav class="sidebar-nav">
+    <a href="code-review.html" class="nav-item">📋 코드 리뷰</a>
+    <a href="commit-message.html" class="nav-item active">✉️ 커밋 메시지 생성</a>
+    <a href="#" class="nav-item">🗂 분석 기록 생성</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <button class="btn-sidebar">로그인</button>
+    <button class="btn-sidebar">설정</button>
+  </div>
+</aside>
+
+<div class="main">
+
+  <div class="page-header">
+    <span class="page-title">커밋 메시지 생성</span>
+    <div class="file-tabs" id="fileTabs"></div>
+  </div>
+
+  <div class="content">
+
+    <!-- 왼쪽: git diff 뷰어 -->
+    <div class="panel-left" style="width: auto; flex: 1;">
+      <div class="diff-viewer" id="diffViewer">
+        <div style="padding: 2rem; color: var(--text-muted); font-size: 0.85rem; font-family: var(--font);">
+          git diff 내용이 여기에 표시됩니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- 오른쪽: 커밋 메시지 -->
+    <div class="commit-panel">
+      <div class="commit-section">
+        <div class="commit-section-label">제목</div>
+        <div class="commit-title-box" id="commitTitle" contenteditable="true" style="outline:none; min-height:1.5rem;">
+          커밋 메시지가 여기에 생성됩니다.
+        </div>
+      </div>
+      <div class="commit-section-label" style="padding: 0.75rem 1rem 0.25rem;">본문</div>
+      <div class="commit-body-box" id="commitBody">
+        <ul id="commitBodyList"></ul>
+      </div>
+      <div class="bottom-bar" style="flex-wrap: wrap; gap: 0.4rem;">
+        <button class="btn-primary" id="copyAllBtn">📋 전체 복사</button>
+        <button class="btn-secondary" id="regenerateBtn">↺ 재생성</button>
+        <button class="btn-secondary" id="copyBodyBtn">오른쪽 복사</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-bar">
+    <button class="btn-primary" id="generateBtn">✉️ 커밋 메시지 생성</button>
+  </div>
+
+</div>
+
+<script src="../js/commit-message.js"></script>
+</body>
+</html>
