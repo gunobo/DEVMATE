@@ -5,8 +5,8 @@ from fastapi.responses import RedirectResponse
 from authlib.integrations.starlette_client import OAuth
 from starlette.requests import Request
 from starlette.config import Config
-from groq_client import review_code, chat_about_code
-from schemas import UploadResponse, ReviewFileResponse, FileInfo, ReviewIssue, ChatRequest, ChatResponse
+from groq_client import review_code, chat_about_code, generate_commit
+from schemas import UploadResponse, ReviewFileResponse, FileInfo, ReviewIssue, ChatRequest, ChatResponse, CommitRequest, CommitResponse
 
 config = Config(".env")
 oauth = OAuth(config)
@@ -99,6 +99,18 @@ async def review_all():
         result.append(FileInfo(path=path, name=path.split("/")[-1], issues=count, severity=severity))
 
     return UploadResponse(files=result)
+
+
+@router.post("/commit/generate", response_model=CommitResponse)
+async def commit_generate(body: CommitRequest):
+    if not body.diff.strip():
+        raise HTTPException(status_code=400, detail="diff가 비어 있습니다.")
+    result = generate_commit(body.diff, body.type, body.refine)
+    return CommitResponse(
+        title=result.get("title", ""),
+        body=result.get("body", []),
+        type=result.get("type", "chore"),
+    )
 
 
 @router.post("/review/chat", response_model=ChatResponse)

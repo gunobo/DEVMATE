@@ -10,11 +10,7 @@
 
 <aside class="sidebar">
   <div class="sidebar-logo">▸ DEVMATE</div>
-  <nav class="sidebar-nav">
-    <a href="code-review.html" class="nav-item">📋 코드 리뷰</a>
-    <a href="commit-message.html" class="nav-item active">✉️ 커밋 메시지 생성</a>
-    <a href="#" class="nav-item">🗂 분석 기록 생성</a>
-  </nav>
+  <nav class="sidebar-nav"></nav>
   <div class="sidebar-bottom">
     <button class="btn-sidebar">로그인</button>
     <button class="btn-sidebar">설정</button>
@@ -25,18 +21,89 @@
 
   <div class="page-header">
     <span class="page-title">커밋 메시지 생성</span>
-    <div class="file-tabs" id="fileTabs"></div>
+    <button class="btn-secondary" id="guideBtn">? git diff 사용법</button>
+  </div>
+
+  <!-- 가이드 모달 -->
+  <div class="modal-backdrop hidden" id="guideModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">git diff 사용법</span>
+        <button class="modal-close" id="guideClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="diff-guide-desc">터미널에서 아래 명령어를 실행한 뒤, 출력 결과를 왼쪽 입력창에 붙여넣으세요.</div>
+
+        <div class="guide-section-title">📋 diff 명령어</div>
+        <div class="diff-guide-cmds">
+          <div class="diff-cmd">
+            <span class="diff-cmd-label">스테이징된 변경사항</span>
+            <code class="diff-cmd-code">git diff --staged</code>
+          </div>
+          <div class="diff-cmd">
+            <span class="diff-cmd-label">워킹 디렉토리 변경사항</span>
+            <code class="diff-cmd-code">git diff</code>
+          </div>
+          <div class="diff-cmd">
+            <span class="diff-cmd-label">마지막 커밋과 비교</span>
+            <code class="diff-cmd-code">git diff HEAD</code>
+          </div>
+          <div class="diff-cmd">
+            <span class="diff-cmd-label">특정 파일만</span>
+            <code class="diff-cmd-code">git diff -- 파일명.py</code>
+          </div>
+          <div class="diff-cmd">
+            <span class="diff-cmd-label">브랜치 간 비교</span>
+            <code class="diff-cmd-code">git diff main..feature</code>
+          </div>
+        </div>
+
+        <div class="guide-section-title">📤 결과를 파일로 저장해서 붙여넣기</div>
+        <div class="diff-guide-cmds">
+          <div class="diff-cmd">
+            <span class="diff-cmd-label">Mac / Linux</span>
+            <code class="diff-cmd-code">git diff --staged > diff.txt</code>
+          </div>
+          <div class="diff-cmd">
+            <span class="diff-cmd-label">Windows (CMD)</span>
+            <code class="diff-cmd-code">git diff --staged > diff.txt</code>
+          </div>
+          <div class="diff-cmd">
+            <span class="diff-cmd-label">Windows (PowerShell)</span>
+            <code class="diff-cmd-code">git diff --staged | Out-File diff.txt</code>
+          </div>
+        </div>
+
+        <div class="guide-section-title">📎 클립보드로 바로 복사</div>
+        <div class="diff-guide-cmds">
+          <div class="diff-cmd">
+            <span class="diff-cmd-label">Mac</span>
+            <code class="diff-cmd-code">git diff --staged | pbcopy</code>
+          </div>
+          <div class="diff-cmd">
+            <span class="diff-cmd-label">Windows (PowerShell)</span>
+            <code class="diff-cmd-code">git diff --staged | clip</code>
+          </div>
+          <div class="diff-cmd">
+            <span class="diff-cmd-label">Linux (xclip)</span>
+            <code class="diff-cmd-code">git diff --staged | xclip -sel clip</code>
+          </div>
+          <div class="diff-cmd">
+            <span class="diff-cmd-label">Linux (xsel)</span>
+            <code class="diff-cmd-code">git diff --staged | xsel --clipboard</code>
+          </div>
+        </div>
+
+        <div class="guide-tip">💡 클립보드 복사 후 왼쪽 입력창에 Ctrl+V (Mac: Cmd+V) 로 붙여넣으세요.</div>
+      </div>
+    </div>
   </div>
 
   <div class="content">
 
-    <!-- 왼쪽: git diff 뷰어 -->
+    <!-- 왼쪽: git diff 입력 -->
     <div class="panel-left" style="width: auto; flex: 1;">
-      <div class="diff-viewer" id="diffViewer">
-        <div style="padding: 2rem; color: var(--text-muted); font-size: 0.85rem; font-family: var(--font);">
-          git diff 내용이 여기에 표시됩니다.
-        </div>
-      </div>
+      <textarea class="diff-textarea" id="diffInput" placeholder="여기에 git diff 내용을 붙여넣으세요..."></textarea>
     </div>
 
     <!-- 오른쪽: 커밋 메시지 -->
@@ -66,6 +133,7 @@
 
 </div>
 
+<script src="../js/nav.js"></script>
 <script src="../js/commit-message.js"></script>
 </body>
 </html>

@@ -30,3 +30,15 @@ class ChatRequest(BaseModel):
 
 class ChatResponse(BaseModel):
     answer: str
+
+
+class CommitRequest(BaseModel):
+    diff: str
+    type: str = "auto"
+    refine: str | None = None
+
+
+class CommitResponse(BaseModel):
+    title: str
+    body: list[str]
+    type: str

@@ -46,6 +46,48 @@ def review_code(filename: str, code: str) -> list[dict]:
         return []
 
 
+COMMIT_SYSTEM = """
+너는 git diff를 분석해서 커밋 메시지를 생성하는 도우미야.
+반드시 아래 JSON 형식으로만 반환해:
+{"type": "fix|feat|refactor|docs|chore", "title": "커밋 제목", "body": ["변경사항1", "변경사항2"]}
+
+- type은 변경 내용에 맞게 자동 선택 (type 파라미터가 "auto"가 아니면 그 값 사용)
+- title은 type 포함해서 작성 (예: fix: 로그인 버그 수정)
+- body는 bullet 항목 배열, 각 항목은 "- " 없이 텍스트만
+- 한국어로 작성
+- JSON만 반환, 다른 텍스트 없음
+"""
+
+
+def generate_commit(diff: str, commit_type: str = "auto", refine: str | None = None) -> dict:
+    user_content = f"git diff:\n```\n{diff}\n```"
+    if commit_type != "auto":
+        user_content += f"\n\n커밋 타입: {commit_type}"
+    if refine:
+        user_content += f"\n\n수정 요청: {refine}"
+
+    res = client.chat.completions.create(
+        model="llama-3.3-70b-versatile",
+        messages=[
+            {"role": "system", "content": COMMIT_SYSTEM},
+            {"role": "user", "content": user_content},
+        ],
+        temperature=0.3,
+    )
+    raw = res.choices[0].message.content.strip()
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        start = raw.find("{")
+        end = raw.rfind("}") + 1
+        if start != -1 and end > start:
+            try:
+                return json.loads(raw[start:end])
+            except json.JSONDecodeError:
+                pass
+        return {"type": commit_type if commit_type != "auto" else "chore", "title": "커밋 메시지 생성 실패", "body": []}
+
+
 def chat_about_code(filename: str, code: str, question: str) -> str:
     prompt = f"파일명: {filename}\n\n```\n{code}\n```\n\n질문: {question}"
     res = client.chat.completions.create(
